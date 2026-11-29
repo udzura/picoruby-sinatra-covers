@@ -3,6 +3,17 @@
 
 ENV = {} unless Object.const_defined?(:ENV)
 
+class Mustermann::Sinatra
+  # mruby-mustermann's const_defined?(name, false) shim uses constants(false),
+  # which omits private constants on newer mruby. Keep the registered grammar
+  # when the inherited parser factory would replace it with an empty parser.
+  unless const_defined?(:Parser, false)
+    def self.parser
+      self == Mustermann::Sinatra ? Parser : super
+    end
+  end
+end
+
 unless Object.const_defined?(:LoadError)
   class ScriptError < Exception
   end
