@@ -4,7 +4,7 @@ MRuby::Gem::Specification.new("picoruby-sinatra-covers") do |spec|
   spec.license = "MIT"
   spec.author = "Kondo Uchio"
   spec.summary = "Sinatra 4.2.1 compatibility cover for PicoRuby"
-  spec.version = "0.1.0"
+  spec.version = "0.4.0"
 
   sinatra_lib = File.join(dir, "vendor", "sinatra", "lib")
   base = File.join(sinatra_lib, "sinatra", "base.rb")
