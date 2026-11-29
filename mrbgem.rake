@@ -1,7 +1,5 @@
 require_relative "build_support/mruby_json"
 
-PicoRubySinatraCoversBuild::MrubyJson.enable_legacy_source_path
-
 MRuby::Gem::Specification.new("picoruby-sinatra-covers") do |spec|
   spec.license = "MIT"
   spec.author = "Kondo Uchio"
@@ -20,9 +18,12 @@ MRuby::Gem::Specification.new("picoruby-sinatra-covers") do |spec|
 
   spec.add_dependency "mruby-rack", github: "udzura/mruby-rack", branch: "master"
   spec.add_dependency "mruby-mustermann", github: "udzura/mruby-mustermann", branch: "master"
-  if ENV["PICORUBY_USE_MRUBY_JSONRS"]
+  if build.cc.defines.include?("PICORB_PLATFORM_CLOUDFLARE_WORKERS")
+    spec.add_dependency "picoruby-json"
+  elsif ENV["PICORUBY_USE_MRUBY_JSONRS"]
     spec.add_dependency "mruby-jsonrs", github: "udzura/mruby-jsonrs", branch: "master"
   else
+    PicoRubySinatraCoversBuild::MrubyJson.enable_legacy_source_path
     spec.add_dependency "mruby-json",
                         github: "mattn/mruby-json",
                         branch: "master",

@@ -1,4 +1,4 @@
-# Minimal `sinatra/json` compatibility backed by mruby-json.
+# Minimal `sinatra/json` compatibility.
 module Sinatra
   module JSON
     class << self
