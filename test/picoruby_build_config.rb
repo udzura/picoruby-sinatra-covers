@@ -41,5 +41,7 @@ MRuby::Build.new("picoruby-sinatra-covers-test") do |conf|
   conf.gem gemdir: File.join(mruby_gems, "mruby-bin-mruby")
   conf.gem gemdir: ENV.fetch("MRUBY_MUSTERMANN_ROOT")
   conf.gem gemdir: ENV.fetch("MRUBY_RACK_ROOT")
-  conf.gem gemdir: ENV.fetch("PICORUBY_SINATRA_COVERS_ROOT")
+  conf.gem gemdir: ENV.fetch("PICORUBY_SINATRA_COVERS_ROOT") do |spec|
+    spec.rbfiles.unshift File.join(__dir__, "host_secure_random.rb")
+  end
 end

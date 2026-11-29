@@ -20,7 +20,8 @@ class SinatraCoversApp < Sinatra::Base
   end
 
   get "/errors/specific" do
-    raise SinatraCoversExpectedError, "specific failure"
+    @expected_error = SinatraCoversExpectedError.new("specific failure")
+    raise @expected_error
   end
 
   error SinatraCoversExpectedError do
@@ -28,6 +29,7 @@ class SinatraCoversApp < Sinatra::Base
     status 503
     headers "x-sinatra-error-handler" => "specific"
     headers "x-sinatra-rescued-class" => error.class.to_s
+    headers "x-sinatra-same-error" => error.equal?(@expected_error).to_s
     "specific: #{error.message}"
   end
 

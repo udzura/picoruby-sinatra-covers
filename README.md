@@ -33,6 +33,10 @@ PicoRuby 内の mruby checkout から自動解決します。
 `mruby-json` は固定リビジョンで自動解決します。別のrevisionを試す場合だけ、
 先に `conf.gem gemdir: "/path/to/mruby-json"` を追加してください。
 
+Sinatra の `process_route` は、ルートで発生した例外を引数なしの `raise` で再送出します。
+この処理には PicoRuby が submodule で固定する [mruby-compiler2 の `$!` 対応](https://github.com/picoruby/mruby-compiler2/commit/17370ad4fc9e2d600f40988cf4dbc1530c530167) と
+[mruby VM の再送出対応](https://github.com/mruby/mruby/commit/c05a266a5670ddc92a34b8f28545aa44caa5706d) を使います。
+
 ## Example
 
 ```ruby
