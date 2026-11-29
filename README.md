@@ -30,8 +30,13 @@ conf.gem github: "udzura/picoruby-sinatra-covers"
 
 `mruby-rack` と `mruby-mustermann` は GitHub から、必要な mruby 標準 mgem は
 PicoRuby 内の mruby checkout から自動解決します。
-`mruby-json` は固定リビジョンで自動解決します。別のrevisionを試す場合だけ、
+Cloudflare Worker では PicoRuby 同梱の `picoruby-json` を使います。
+ホストビルドの `mruby-json` は固定リビジョンで自動解決します。別のrevisionを試す場合だけ、
 先に `conf.gem gemdir: "/path/to/mruby-json"` を追加してください。
+
+Sinatra の `process_route` は、ルートで発生した例外を引数なしの `raise` で再送出します。
+この処理には PicoRuby が submodule で固定する [mruby-compiler2 の `$!` 対応](https://github.com/picoruby/mruby-compiler2/commit/17370ad4fc9e2d600f40988cf4dbc1530c530167) と
+[mruby VM の再送出対応](https://github.com/mruby/mruby/commit/c05a266a5670ddc92a34b8f28545aa44caa5706d) を使います。
 
 ## Example
 
@@ -48,7 +53,7 @@ Worker adapter には通常の Rack app と同じく `App` を登録します。
 ### JSON responses
 
 `sinatra/json`と同じく、`json` helperで`application/json` responseを返せます。
-PicoRubyでは`mruby-json`をencoderとして使い、この mgem に自動で含まれます。
+デフォルトの encoder は `JSON.generate` を呼び出します。
 
 ```ruby
 get "/api/version" do

@@ -11,5 +11,6 @@ scenario "exception-specific error handler" do
   assert_status 503
   assert_header "x-sinatra-error-handler", "specific"
   assert_header "x-sinatra-rescued-class", "SinatraCoversExpectedError"
+  assert_header "x-sinatra-same-error", "true"
   assert_body "specific: specific failure"
 end

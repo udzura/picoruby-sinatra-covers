@@ -15,10 +15,6 @@ Sinatra::Base.set :static, false
 Sinatra::Base.set :reload_templates, false
 
 class << Sinatra::Base
-  def app_file?
-    !!app_file
-  end
-
   private
 
   # Sinatra installs HostAuthorization independently of the protection flag.
